@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#000000" />
+<title>VEIL — Wish Room</title>
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="VEIL is a fictional psychological-horror wish room simulator.">
+<meta name="application-name" content="VEIL">
+<meta name="apple-mobile-web-app-title" content="VEIL">
+<link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+<div class="grain"></div><div class="scanlines"></div><div class="vignette"></div><div class="flash" id="flash"></div>
+<main class="shell" id="app">
+  <div class="brandbar"><div class="brand">VEIL <span class="ko">기억</span></div><div class="signal" id="state">DORMANT</div></div>
+
+  <section class="screen active" id="wishScreen">
+    <div class="intro"><div class="kicker">소원을 말하세요</div><h1 class="title">Keep one wish.<small>Speak it only once.</small></h1></div>
+    <div class="ritual">
+      <div class="halo"></div>
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 100 136" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#e7e7e1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M49 10c-5 16-8 30-8 44 0 7 2 12 8 17 6-5 8-10 8-17 0-14-3-28-8-44Z"/>
+            <path d="M39 45c-7 5-12 12-14 21-2 9 0 17 5 24l18 27"/>
+            <path d="M59 45c7 5 12 12 14 21 2 9 0 17-5 24l-18 27"/>
+            <path d="M29 64c-8 7-11 15-8 24 3 9 10 17 19 25"/>
+            <path d="M69 64c8 7 11 15 8 24-3 9-10 17-19 25"/>
+            <path d="M42 72c-1 13 1 24 7 35 6-11 8-22 7-35"/>
+            <path d="M38 118h22M42 125h14" opacity=".75"/>
+          </g>
+          <g fill="#e7e7e1" opacity=".88"><rect x="48" y="3" width="2" height="4"/><rect x="17" y="46" width="3" height="3"/><rect x="79" y="47" width="3" height="3"/><rect x="13" y="77" width="2" height="2"/><rect x="85" y="77" width="2" height="2"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="ritual-caption"><b>Make your wish.</b><span>The room is listening</span></div>
+    <div class="entry">
+      <div class="input-wrap"><div class="input-label">Your wish</div><textarea id="wish" class="wish" maxlength="120" placeholder="I wish…"></textarea><div class="under"><span>PRIVATE · ON DEVICE</span><span><b id="count">0</b>/120</span></div></div>
+      <button class="invoke" id="invoke"><span class="progress" id="progress"></span><span class="txt">Hold to submit</span></button>
+      <div class="rule"><b>Fictional horror simulation.</b> Nothing here can grant wishes or affect real events.</div>
+    </div>
+  </section>
+
+  <section class="screen count-screen" id="cycleScreen">
+    <div class="cycle-label">wish accepted · cycle 01</div>
+    <div class="active-wish" id="sealedWish">—</div>
+    <div class="timer" id="timer">24:00:00</div><div class="timer-legend">HOURS &nbsp;&nbsp; MINUTES &nbsp;&nbsp; SECONDS</div>
+    <div class="pulse-line"></div>
+    <div class="message"><div class="meta">SYSTEM ECHO / <span id="echoTime">00:00</span></div><p id="echo">No response has been detected.</p></div>
+    <div class="danger">Do not treat countdown messages as real warnings. This is an entertainment-only interface.</div>
+  </section>
+
+  <section class="screen" id="archiveScreen">
+    <div class="archive-title"><div class="kicker">기록 · LOCAL RECORD</div><h2>What remains.</h2><p>Sealed wishes stored in this browser only.</p></div>
+    <div class="archive" id="archive"></div>
+  </section>
+</main>
+
+<nav class="nav"><button class="active" data-screen="wishScreen"><i>⌾</i>Wish</button><button data-screen="cycleScreen"><i>◷</i>Cycle</button><button data-screen="archiveScreen"><i>≋</i>Record</button></nav>
+<div class="modal" id="modal"><div class="modal-card"><div class="modal-mark">◉</div><h3>The cycle is fictional.</h3><p>VEIL is a psychological-horror interface only. It cannot grant wishes, predict events, cause harm, or change anything outside this browser.</p><button id="accept">Enter the cycle</button></div></div>
+<script src="src/js/app.js" defer></script>
+</body>
+</html>
